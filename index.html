@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Series 001 — Limited Release | FORGE</title>
+  <meta name="description" content="The Apex Series 001 drops on December 15, 2025 at 12:00 PM EST. Limited to 500 units. Secure checkout via Shop Pay. Join the drop, get early access, and don't miss out.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --background: 255 255 255;
+      --foreground: 10 10 10;
+      --card: 255 255 255;
+      --card-foreground: 10 10 10;
+      --primary: 10 10 10;
+      --primary-foreground: 255 255 255;
+      --secondary: 250 250 250;
+      --secondary-foreground: 10 10 10;
+      --muted: 250 250 250;
+      --muted-foreground: 115 115 115;
+      --accent: 220 38 38;
+      --accent-foreground: 255 255 255;
+      --border: 229 229 229;
+      --input: 229 229 229;
+      --ring: 115 115 115;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: rgb(var(--background));
+      color: rgb(var(--foreground));
+      line-height: 1.6;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .text-balance {
+      text-wrap: balance;
+    }
+
+    .text-pretty {
+      text-wrap: pretty;
+    }
+
+    /* Sticky Bar Animation */
+    .sticky-bar {
+      transform: translateY(-100%);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .sticky-bar.visible {
+      transform: translateY(0);
+    }
+
+    /* Accordion Styles */
+    .accordion-item {
+      border: 1px solid rgb(var(--border));
+      border-radius: 0.25rem;
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      padding: 1.5rem;
+      text-align: left;
+      font-weight: 600;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.2s;
+    }
+
+    .accordion-trigger:hover {
+      background-color: rgb(var(--muted));
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      padding: 0 1.5rem;
+    }
+
+    .accordion-content.open {
+      max-height: 500px;
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    .accordion-icon {
+      transition: transform 0.3s;
+    }
+
+    .accordion-icon.open {
+      transform: rotate(180deg);
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      width: 100%;
+      height: 0.75rem;
+      background-color: rgb(var(--muted));
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: rgb(var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    /* Image Gallery */
+    .thumbnail {
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .thumbnail:hover {
+      border-color: rgb(var(--border));
+    }
+
+    .thumbnail.active {
+      border-color: rgb(var(--primary));
+    }
+
+    /* Button Styles */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      border-radius: 0.25rem;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: rgb(var(--primary));
+      color: rgb(var(--primary-foreground));
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background-color: rgb(var(--secondary));
+      color: rgb(var(--secondary-foreground));
+      border: 1px solid rgb(var(--border));
+    }
+
+    .btn-secondary:hover {
+      background-color: rgb(var(--muted));
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: rgb(var(--foreground));
+      border: 1px solid rgb(var(--border));
+    }
+
+    .btn-outline:hover {
+      background-color: rgb(var(--muted));
+    }
+
+    .btn-lg {
+      padding: 1.5rem 2rem;
+      font-size: 1.125rem;
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 0.25rem;
+      background-color: rgb(var(--secondary));
+      color: rgb(var(--secondary-foreground));
+    }
+
+    /* Input */
+    .input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid rgb(var(--border));
+      border-radius: 0.25rem;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: rgb(var(--ring));
+    }
+
+    /* Checkbox */
+    .checkbox {
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 1px solid rgb(var(--border));
+      border-radius: 0.25rem;
+      cursor: pointer;
+    }
+
+    /* Card */
+    .card {
+      background-color: rgb(var(--card));
+      border: 1px solid rgb(var(--border));
+      border-radius: 0.25rem;
+      padding: 1.5rem;
+    }
+
+    /* Hide scrollbar for image gallery */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Bar -->
+  <div id="stickyBar" class="sticky-bar fixed top-0 left-0 right-0 z-50 bg-black text-white shadow-lg">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <i data-lucide="clock" class="w-4 h-4"></i>
+        <div class="flex items-center gap-2 text-sm font-mono">
+          <span class="font-bold" id="stickyDays">00</span>d :
+          <span class="font-bold" id="stickyHours">00</span>h :
+          <span class="font-bold" id="stickyMinutes">00</span>m :
+          <span class="font-bold" id="stickySeconds">00</span>s
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm">Buy Now</button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background-color: rgb(var(--secondary));">
+    <!-- Hero Image -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/premium-titanium-water-bottle-product-photography-.jpg" alt="Apex Series 001" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-transparent"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 container mx-auto px-4 py-20 text-center">
+      <span class="badge mb-6 uppercase tracking-wider font-mono">Limited Edition</span>
+
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 text-balance leading-tight">
+        Apex Series 001:<br>
+        Handcrafted. Numbered.<br>
+        Gone Fast.
+      </h1>
+
+      <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto text-pretty" style="color: rgb(var(--muted-foreground));">
+        Grade 5 titanium construction. Individually numbered and certified. Limited to 500 units worldwide.
+      </p>
+
+      <!-- Countdown Timer -->
+      <div class="mb-8 inline-flex items-center gap-2 px-6 py-3 rounded-sm" style="background-color: rgb(var(--accent)); color: rgb(var(--accent-foreground));">
+        <i data-lucide="clock" class="w-5 h-5"></i>
+        <span class="font-mono text-lg font-bold">
+          <span id="heroDays">00</span>d : <span id="heroHours">00</span>h : <span id="heroMinutes">00</span>m : <span id="heroSeconds">00</span>s
+        </span>
+      </div>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+        <button class="btn btn-primary btn-lg">Buy Now — $149</button>
+        <button class="btn btn-outline btn-lg">Join SMS for Early Access</button>
+      </div>
+
+      <!-- Trust Signals -->
+      <div class="flex flex-wrap items-center justify-center gap-6 text-sm" style="color: rgb(var(--muted-foreground));">
+        <div class="flex items-center gap-2">
+          <i data-lucide="truck" class="w-4 h-4"></i>
+          <span>Free worldwide shipping</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span>30-day returns</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span>Secure checkout</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drop Stats -->
+  <section class="py-16 md:py-24 border-b" style="border-color: rgb(var(--border));">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <!-- Edition Size -->
+        <div class="text-center mb-12">
+          <div class="text-6xl md:text-8xl font-bold mb-4">500</div>
+          <p class="text-xl" style="color: rgb(var(--muted-foreground));">Total units available worldwide</p>
+          <p class="text-sm mt-2" style="color: rgb(var(--muted-foreground));">Maximum 2 per customer</p>
+        </div>
+
+        <!-- Stock Indicator -->
+        <div class="mb-12">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm font-semibold">Units Remaining</span>
+            <span class="text-sm font-mono font-bold" style="color: rgb(var(--accent));">32% left</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 32%;"></div>
+          </div>
+          <p class="text-xs mt-2 text-center" style="color: rgb(var(--muted-foreground));">160 units remaining</p>
+        </div>
+
+        <!-- Badges -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="flex flex-col items-center gap-3 p-6 rounded-sm" style="background-color: rgb(var(--muted));">
+            <i data-lucide="hash" class="w-8 h-8"></i>
+            <div class="text-center">
+              <div class="font-bold text-sm">Numbered</div>
+              <div class="text-xs" style="color: rgb(var(--muted-foreground));">Individual COA</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center gap-3 p-6 rounded-sm" style="background-color: rgb(var(--muted));">
+            <i data-lucide="award" class="w-8 h-8"></i>
+            <div class="text-center">
+              <div class="font-bold text-sm">First Run</div>
+              <div class="text-xs" style="color: rgb(var(--muted-foreground));">Series 001</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center gap-3 p-6 rounded-sm" style="background-color: rgb(var(--muted));">
+            <i data-lucide="leaf" class="w-8 h-8"></i>
+            <div class="text-center">
+              <div class="font-bold text-sm">Sustainable</div>
+              <div class="text-xs" style="color: rgb(var(--muted-foreground));">Recycled materials</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center gap-3 p-6 rounded-sm" style="background-color: rgb(var(--muted));">
+            <i data-lucide="users" class="w-8 h-8"></i>
+            <div class="text-center">
+              <div class="font-bold text-sm">Collaboration</div>
+              <div class="text-xs" style="color: rgb(var(--muted-foreground));">Designer series</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Pillars -->
+  <section class="py-16 md:py-24">
+    <div class="container mx-auto px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl md:text-5xl font-bold text-center mb-16 text-balance">Why Apex Series 001</h2>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="flex flex-col gap-4">
+            <div class="h-12 w-12 rounded-sm flex items-center justify-center" style="background-color: rgb(var(--primary)); color: rgb(var(--primary-foreground));">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold">Premium Build</h3>
+            <p class="leading-relaxed" style="color: rgb(var(--muted-foreground));">Grade 5 titanium construction with precision CNC machining. Built to last a lifetime.</p>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="h-12 w-12 rounded-sm flex items-center justify-center" style="background-color: rgb(var(--primary)); color: rgb(var(--primary-foreground));">
+              <i data-lucide="droplet" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold">Designed for Daily Use</h3>
+            <p class="leading-relaxed" style="color: rgb(var(--muted-foreground));">Vacuum-insulated, leakproof design keeps drinks cold for 24 hours, hot for 12 hours.</p>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="h-12 w-12 rounded-sm flex items-center justify-center" style="background-color: rgb(var(--primary)); color: rgb(var(--primary-foreground));">
+              <i data-lucide="hash" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold">Limited & Collectible</h3>
+            <p class="leading-relaxed" style="color: rgb(var(--muted-foreground));">Individually numbered with certificate of authenticity. Only 500 units worldwide.</p>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="h-12 w-12 rounded-sm flex items-center justify-center" style="background-color: rgb(var(--primary)); color: rgb(var(--primary-foreground));">
+              <i data-lucide="leaf" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold">Sustainable Choice</h3>
+            <p class="leading-relaxed" style="color: rgb(var(--muted-foreground));">Made from 100% recycled titanium. Carbon-neutral shipping with recyclable packaging.</p>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="h-12 w-12 rounded-sm flex items-center justify-center" style="background-color: rgb(var(--primary)); color: rgb(var(--primary-foreground));">
+              <i data-lucide="shield" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold">2-Year Warranty</h3>
+            <p class="leading-relaxed" style="color: rgb(var(--muted-foreground));">Hassle-free replacements and repairs. We stand behind our craftsmanship.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Gallery -->
+  <section class="py-16 md:py-24" style="background-color: rgb(var(--secondary));">
+    <div class="container mx-auto px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+          <!-- Gallery -->
+          <div class="space-y-4">
+            <!-- Main Image -->
+            <div class="relative aspect-square rounded-sm overflow-hidden group" style="background-color: rgb(var(--background));">
+              <img id="mainImage" src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/titanium-water-bottle-hero-shot.jpg" alt="Apex Series 001" class="w-full h-full object-cover">
+
+              <!-- Navigation -->
+              <div class="absolute inset-0 flex items-center justify-between p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onclick="prevImage()" class="btn btn-secondary rounded-full w-10 h-10 flex items-center justify-center p-0">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button onclick="nextImage()" class="btn btn-secondary rounded-full w-10 h-10 flex items-center justify-center p-0">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Zoom Button -->
+              <button class="btn btn-secondary absolute top-4 right-4 rounded-full w-10 h-10 flex items-center justify-center p-0">
+                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Thumbnails -->
+            <div class="grid grid-cols-4 gap-4">
+              <button onclick="setImage(0)" class="thumbnail active aspect-square rounded-sm overflow-hidden" data-index="0">
+                <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/titanium-water-bottle-hero-shot.jpg" alt="Hero" class="w-full h-full object-cover">
+              </button>
+              <button onclick="setImage(1)" class="thumbnail aspect-square rounded-sm overflow-hidden" data-index="1">
+                <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/titanium-water-bottle-close-up-detail.jpg" alt="Detail" class="w-full h-full object-cover">
+              </button>
+              <button onclick="setImage(2)" class="thumbnail aspect-square rounded-sm overflow-hidden" data-index="2">
+                <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/titanium-water-bottle-lifestyle-outdoor.jpg" alt="Lifestyle" class="w-full h-full object-cover">
+              </button>
+              <button onclick="setImage(3)" class="thumbnail aspect-square rounded-sm overflow-hidden" data-index="3">
+                <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/titanium-water-bottle-numbered-certificate.jpg" alt="Certificate" class="w-full h-full object-cover">
+              </button>
+            </div>
+          </div>
+
+          <!-- Sticky Add to Cart -->
+          <div class="lg:sticky lg:top-24">
+            <div class="card">
+              <h2 class="text-3xl font-bold mb-4">Apex Series 001</h2>
+              <div class="flex items-baseline gap-3 mb-6">
+                <span class="text-4xl font-bold">$149</span>
+                <span class="line-through" style="color: rgb(var(--muted-foreground));">$199</span>
+              </div>
+
+              <!-- Variant Selector -->
+              <div class="mb-6">
+                <label class="text-sm font-semibold mb-3 block">Color</label>
+                <div class="flex gap-3">
+                  <button class="h-12 w-12 rounded-sm border-2" style="border-color: rgb(var(--primary)); background-color: #27272a;"></button>
+                  <button class="h-12 w-12 rounded-sm border-2" style="border-color: rgb(var(--border)); background-color: #a1a1aa;"></button>
+                  <button class="h-12 w-12 rounded-sm border-2" style="border-color: rgb(var(--border)); background-color: #52525b;"></button>
+                </div>
+              </div>
+
+              <!-- Stock Indicator -->
+              <div class="mb-6 p-4 rounded-sm" style="background-color: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.2);">
+                <p class="text-sm font-semibold" style="color: rgb(var(--accent));">Only 160 units remaining</p>
+              </div>
+
+              <!-- Add to Cart -->
+              <button class="btn btn-primary btn-lg w-full mb-4">Add to Cart</button>
+
+              <!-- Express Checkout -->
+              <div class="space-y-2">
+                <button class="btn btn-outline w-full flex items-center justify-center">
+                  <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/shop-pay-logo.png" alt="Shop Pay" class="h-5">
+                </button>
+                <div class="grid grid-cols-2 gap-2">
+                  <button class="btn btn-outline flex items-center justify-center">
+                    <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/apple-pay-logo.png" alt="Apple Pay" class="h-5">
+                  </button>
+                  <button class="btn btn-outline flex items-center justify-center">
+                    <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/google-pay.png" alt="Google Pay" class="h-5">
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Details -->
+  <section class="py-16 md:py-24">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl md:text-5xl font-bold text-center mb-16 text-balance">Technical Specifications</h2>
+
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr style="border-bottom: 1px solid rgb(var(--border));">
+                <th class="text-left py-3 px-4 font-semibold w-1/3">Specification</th>
+                <th class="text-left py-3 px-4 font-semibold">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid rgb(var(--border));">
+                <td class="py-3 px-4 font-semibold">Material</td>
+                <td class="py-3 px-4">Grade 5 Titanium (Ti-6Al-4V)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgb(var(--border));">
+                <td class="py-3 px-4 font-semibold">Capacity</td>
+                <td class="py-3 px-4">750ml (25oz)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgb(var(--border));">
+                <td class="py-3 px-4 font-semibold">Dimensions</td>
+                <td class="py-3 px-4">Height: 26cm, Diameter: 7.5cm</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgb(var(--border));">
+                <td class="py-3 px-4 font-semibold">Weight</td>
+                <td class="py-3 px-4">280g (empty)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgb(var(--border));">
+                <td class="py-3 px-4 font-semibold">Insulation</td>
+                <td class="py-3 px-4">Double-wall vacuum insulated</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgb(var(--border));">
+                <td class="py-3 px-4 font-semibold">Temperature</td>
+                <td class="py-3 px-4">Cold: 24hrs, Hot: 12hrs</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgb(var(--border));">
+                <td class="py-3 px-4 font-semibold">Finish</td>
+                <td class="py-3 px-4">Brushed titanium with laser engraving</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgb(var(--border));">
+                <td class="py-3 px-4 font-semibold">Care</td>
+                <td class="py-3 px-4">Hand wash recommended, dishwasher safe</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold">Certification</td>
+                <td class="py-3 px-4">BPA-free, FDA approved materials</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drop Story -->
+  <section class="py-16 md:py-24" style="background-color: rgb(var(--secondary));">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl md:text-5xl font-bold text-center mb-8 text-balance">The Story Behind Series 001</h2>
+        <p class="text-xl text-center mb-16 text-pretty" style="color: rgb(var(--muted-foreground));">
+          From concept to craft: Why we made this drop limited
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center mb-12">
+          <div>
+            <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/behind-the-scenes-titanium-manufacturing-workshop.jpg" alt="Manufacturing process" class="w-full rounded-sm">
+          </div>
+          <div class="space-y-6">
+            <p class="text-lg leading-relaxed">
+              The Apex Series 001 represents our commitment to creating products that last generations, not seasons.
+              Each bottle is precision-machined from a single block of Grade 5 titanium—the same material used in
+              aerospace engineering.
+            </p>
+            <p class="text-lg leading-relaxed">
+              We chose to limit this run to 500 units because quality takes time. Each bottle undergoes 47 individual
+              manufacturing steps and is personally inspected before receiving its unique serial number.
+            </p>
+            <p class="text-lg leading-relaxed">
+              This isn't just a water bottle. It's a statement about choosing quality over quantity, craftsmanship
+              over mass production, and sustainability over disposability.
+            </p>
+          </div>
+        </div>
+
+        <!-- Behind the Scenes Strip -->
+        <div class="grid grid-cols-4 gap-4">
+          <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/titanium-cnc-machining-process.jpg" alt="CNC machining" class="w-full aspect-square object-cover rounded-sm">
+          <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/quality-inspection-titanium-bottle.jpg" alt="Quality inspection" class="w-full aspect-square object-cover rounded-sm">
+          <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/laser-engraving-serial-number.jpg" alt="Laser engraving" class="w-full aspect-square object-cover rounded-sm">
+          <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/packaging-premium-product-box.jpg" alt="Packaging" class="w-full aspect-square object-cover rounded-sm">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Proof -->
+  <section class="py-16 md:py-24">
+    <div class="container mx-auto px-4">
+      <div class="max-w-6xl mx-auto">
+        <!-- Rating Overview -->
+        <div class="text-center mb-16">
+          <div class="flex items-center justify-center gap-2 mb-4">
+            <div class="flex">
+              <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+              <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+              <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+              <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+              <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+            </div>
+            <span class="text-3xl font-bold">4.8</span>
+          </div>
+          <p style="color: rgb(var(--muted-foreground));">Based on 247 verified reviews</p>
+        </div>
+
+        <!-- Customer Reviews -->
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+          <div class="card">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-full overflow-hidden" style="background-color: rgb(var(--muted));">
+                <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/diverse-person-avatars.png" alt="Alex Chen" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <div class="font-semibold">Alex Chen</div>
+                <div class="flex">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+              </div>
+            </div>
+            <p class="leading-relaxed" style="color: rgb(var(--muted-foreground));">The build quality is incredible. Worth every penny for something that will last forever.</p>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-full overflow-hidden" style="background-color: rgb(var(--muted));">
+                <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/diverse-person-avatars.png" alt="Sarah Martinez" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <div class="font-semibold">Sarah Martinez</div>
+                <div class="flex">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+              </div>
+            </div>
+            <p class="leading-relaxed" style="color: rgb(var(--muted-foreground));">I love that each bottle is numbered. Makes it feel truly special and collectible.</p>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-full overflow-hidden" style="background-color: rgb(var(--muted));">
+                <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/diverse-person-avatars.png" alt="James Wilson" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <div class="font-semibold">James Wilson</div>
+                <div class="flex">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+              </div>
+            </div>
+            <p class="leading-relaxed" style="color: rgb(var(--muted-foreground));">Best water bottle I've ever owned. The titanium construction is unmatched.</p>
+          </div>
+        </div>
+
+        <!-- Press Mentions -->
+        <div class="border-t pt-16" style="border-color: rgb(var(--border));">
+          <h3 class="text-2xl font-bold text-center mb-12">Featured In</h3>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center">
+              <div class="text-xl font-bold mb-2">Gear Patrol</div>
+              <p class="italic" style="color: rgb(var(--muted-foreground));">"The gold standard of water bottles"</p>
+            </div>
+            <div class="text-center">
+              <div class="text-xl font-bold mb-2">Uncrate</div>
+              <p class="italic" style="color: rgb(var(--muted-foreground));">"A masterclass in minimalist design"</p>
+            </div>
+            <div class="text-center">
+              <div class="text-xl font-bold mb-2">Cool Hunting</div>
+              <p class="italic" style="color: rgb(var(--muted-foreground));">"Built to outlast everything else in your bag"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Offer -->
+  <section class="py-16 md:py-24" style="background-color: rgb(var(--secondary));">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="card p-8 md:p-12">
+          <div class="text-center mb-8">
+            <span class="badge mb-4">Limited Time Offer</span>
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">$149</h2>
+            <p class="text-xl line-through" style="color: rgb(var(--muted-foreground));">Regular price: $199</p>
+          </div>
+
+          <!-- Perks -->
+          <div class="space-y-4 mb-8">
+            <div class="flex items-start gap-4 p-4 rounded-sm" style="background-color: rgb(var(--muted));">
+              <i data-lucide="truck" class="w-6 h-6 flex-shrink-0 mt-1"></i>
+              <div>
+                <div class="font-semibold mb-1">Free Worldwide Shipping</div>
+                <div class="text-sm" style="color: rgb(var(--muted-foreground));">On all orders over $100</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-sm" style="background-color: rgb(var(--muted));">
+              <i data-lucide="gift" class="w-6 h-6 flex-shrink-0 mt-1"></i>
+              <div>
+                <div class="font-semibold mb-1">Limited Edition Sticker Pack</div>
+                <div class="text-sm" style="color: rgb(var(--muted-foreground));">Exclusive to Series 001 buyers</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Options -->
+          <div class="mb-8">
+            <p class="text-sm text-center mb-4" style="color: rgb(var(--muted-foreground));">
+              Pay with Shop Pay, Apple Pay, Google Pay, PayPal, or Klarna
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/shop-pay-logo.png" alt="Shop Pay" class="h-6">
+              <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/apple-pay-logo.png" alt="Apple Pay" class="h-6">
+              <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/google-pay.png" alt="Google Pay" class="h-6">
+              <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/paypal-logo.png" alt="PayPal" class="h-6">
+              <img src="https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/klarna-logo.png" alt="Klarna" class="h-6">
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <button class="btn btn-primary btn-lg w-full">Buy Now — $149</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shipping Trust -->
+  <section class="py-16 md:py-24 border-y" style="border-color: rgb(var(--border));">
+    <div class="container mx-auto px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-balance">Shop with Confidence</h2>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="text-center">
+            <div class="inline-flex items-center justify-center h-16 w-16 rounded-sm mb-4" style="background-color: rgb(var(--primary)); color: rgb(var(--primary-foreground));">
+              <i data-lucide="truck" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-bold mb-2">Worldwide Shipping</h3>
+            <p class="text-sm leading-relaxed" style="color: rgb(var(--muted-foreground));">Ships to 50+ countries. Delivery within 5-10 business days.</p>
+          </div>
+
+          <div class="text-center">
+            <div class="inline-flex items-center justify-center h-16 w-16 rounded-sm mb-4" style="background-color: rgb(var(--primary)); color: rgb(var(--primary-foreground));">
+              <i data-lucide="refresh-cw" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-bold mb-2">30-Day Returns</h3>
+            <p class="text-sm leading-relaxed" style="color: rgb(var(--muted-foreground));">Not satisfied? Return it hassle-free within 30 days for a full refund.</p>
+          </div>
+
+          <div class="text-center">
+            <div class="inline-flex items-center justify-center h-16 w-16 rounded-sm mb-4" style="background-color: rgb(var(--primary)); color: rgb(var(--primary-foreground));">
+              <i data-lucide="shield" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-bold mb-2">2-Year Warranty</h3>
+            <p class="text-sm leading-relaxed" style="color: rgb(var(--muted-foreground));">Comprehensive warranty covering manufacturing defects and normal wear.</p>
+          </div>
+
+          <div class="text-center">
+            <div class="inline-flex items-center justify-center h-16 w-16 rounded-sm mb-4" style="background-color: rgb(var(--primary)); color: rgb(var(--primary-foreground));">
+              <i data-lucide="package" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-bold mb-2">Secure Checkout</h3>
+            <p class="text-sm leading-relaxed" style="color: rgb(var(--muted-foreground));">PCI DSS compliant. Your payment information is encrypted and secure.</p>
+          </div>
+        </div>
+
+        <!-- Compliance Badges -->
+        <div class="mt-16 flex flex-wrap items-center justify-center gap-6">
+          <div class="flex items-center gap-2 text-sm" style="color: rgb(var(--muted-foreground));">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+            <span>Carbon-neutral shipping</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm" style="color: rgb(var(--muted-foreground));">
+            <i data-lucide="package" class="w-4 h-4"></i>
+            <span>Recyclable packaging</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm" style="color: rgb(var(--muted-foreground));">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+            <span>PCI DSS compliant</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drop Calendar -->
+  <section class="py-16 md:py-24" style="background-color: rgb(var(--secondary));">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-5xl font-bold mb-4 text-balance">Never Miss a Drop</h2>
+          <p class="text-xl text-pretty" style="color: rgb(var(--muted-foreground));">
+            Get early access to future releases and exclusive drops
+          </p>
+        </div>
+
+        <!-- Upcoming Drops -->
+        <div class="mb-12">
+          <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+            Upcoming Drops
+          </h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between p-4 card">
+              <div>
+                <div class="font-semibold">Apex Series 001</div>
+                <div class="text-sm" style="color: rgb(var(--muted-foreground));">Dec 15, 2025</div>
+              </div>
+              <span class="px-3 py-1 text-sm font-semibold rounded-sm" style="background-color: rgb(var(--accent)); color: rgb(var(--accent-foreground));">Live Now</span>
+            </div>
+
+            <div class="flex items-center justify-between p-4 card">
+              <div>
+                <div class="font-semibold">Forge Blade Series</div>
+                <div class="text-sm" style="color: rgb(var(--muted-foreground));">Jan 20, 2026</div>
+              </div>
+              <button class="btn btn-outline btn-sm">Set Reminder</button>
+            </div>
+
+            <div class="flex items-center justify-between p-4 card">
+              <div>
+                <div class="font-semibold">Summit Collection</div>
+                <div class="text-sm" style="color: rgb(var(--muted-foreground));">Feb 10, 2026</div>
+              </div>
+              <button class="btn btn-outline btn-sm">Set Reminder</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reminder Form -->
+        <div class="card p-8">
+          <div class="flex items-center gap-2 mb-6">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+            <h3 class="text-xl font-bold">Get Drop Alerts</h3>
+          </div>
+
+          <form class="space-y-4" onsubmit="handleFormSubmit(event)">
+            <div>
+              <label for="email" class="block text-sm font-semibold mb-2">Email</label>
+              <input id="email" type="email" placeholder="your@email.com" class="input" required>
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-semibold mb-2">Phone (optional)</label>
+              <input id="phone" type="tel" placeholder="+1 (555) 000-0000" class="input">
+            </div>
+
+            <div class="flex items-start gap-3">
+              <input type="checkbox" id="consent" class="checkbox mt-1" required>
+              <label for="consent" class="text-sm leading-relaxed cursor-pointer">
+                I agree to receive marketing communications from FORGE. You can unsubscribe at any time. By submitting
+                this form, you agree to our Privacy Policy and Terms of Service.
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-full">Subscribe to Drop Alerts</button>
+          </form>
+
+          <!-- Add to Calendar -->
+          <div class="mt-6 pt-6 border-t" style="border-color: rgb(var(--border));">
+            <p class="text-sm mb-3" style="color: rgb(var(--muted-foreground));">Add drop date to your calendar:</p>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn btn-outline btn-sm">Google Calendar</button>
+              <button class="btn btn-outline btn-sm">Apple Calendar</button>
+              <button class="btn btn-outline btn-sm">Outlook</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 md:py-24">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl md:text-5xl font-bold text-center mb-16 text-balance">Frequently Asked Questions</h2>
+
+        <div class="space-y-4">
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>When does the drop go live?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-5 h-5"></i>
+            </button>
+            <div class="accordion-content">
+              <p style="color: rgb(var(--muted-foreground));">The Apex Series 001 drops on December 15, 2025 at 12:00 PM EST. The drop will remain live until all 500 units are sold out.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>How many can I buy?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-5 h-5"></i>
+            </button>
+            <div class="accordion-content">
+              <p style="color: rgb(var(--muted-foreground));">To ensure fair access for all customers, we limit purchases to a maximum of 2 units per customer.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Do you restock sold-out items?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-5 h-5"></i>
+            </button>
+            <div class="accordion-content">
+              <p style="color: rgb(var(--muted-foreground));">No. The Apex Series 001 is a limited edition release of 500 numbered units. Once sold out, this specific model will not be restocked. However, we may release new series in the future.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Where do you ship?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-5 h-5"></i>
+            </button>
+            <div class="accordion-content">
+              <p style="color: rgb(var(--muted-foreground));">We ship worldwide to over 50 countries including USA, Canada, UK, EU, Australia, and Japan. Shipping is free on all orders over $100.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>How long is delivery?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-5 h-5"></i>
+            </button>
+            <div class="accordion-content">
+              <p style="color: rgb(var(--muted-foreground));">Delivery typically takes 5-10 business days depending on your location. You will receive tracking information once your order ships.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>What's the return policy?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-5 h-5"></i>
+            </button>
+            <div class="accordion-content">
+              <p style="color: rgb(var(--muted-foreground));">We offer a 30-day return policy. If you're not completely satisfied, you can return your bottle for a full refund within 30 days of delivery. The bottle must be in unused condition with all original packaging.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Is there a warranty?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-5 h-5"></i>
+            </button>
+            <div class="accordion-content">
+              <p style="color: rgb(var(--muted-foreground));">Yes! Every Apex Series 001 comes with a comprehensive 2-year warranty covering manufacturing defects and normal wear. We stand behind our craftsmanship.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Can I change my order/size after purchase?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-5 h-5"></i>
+            </button>
+            <div class="accordion-content">
+              <p style="color: rgb(var(--muted-foreground));">Order modifications can be made within 24 hours of purchase by contacting our support team. After 24 hours, orders cannot be modified as they enter production.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>How do I join early access?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-5 h-5"></i>
+            </button>
+            <div class="accordion-content">
+              <p style="color: rgb(var(--muted-foreground));">Sign up for our SMS or email list using the form on this page. Early access subscribers get notified 24 hours before public drops and receive exclusive discount codes.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Are duties/taxes included?</span>
+              <i data-lucide="chevron-down" class="accordion-icon w-5 h-5"></i>
+            </button>
+            <div class="accordion-content">
+              <p style="color: rgb(var(--muted-foreground));">For US orders, all taxes are included. For international orders, duties and taxes may apply depending on your country. These are the responsibility of the customer and are collected at delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-24 md:py-32" style="background-color: rgb(var(--primary)); color: rgb(var(--primary-foreground));">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-4xl md:text-6xl font-bold mb-6 text-balance">Once it's gone, it's gone.</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto text-pretty opacity-80">
+        Only 160 units remaining. Secure your numbered Apex Series 001 before they sell out.
+      </p>
+      <button class="btn btn-secondary btn-lg">Buy Now — $149</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background-color: rgb(var(--secondary)); border-top: 1px solid rgb(var(--border));">
+    <div class="container mx-auto px-4 py-16">
+      <div class="grid md:grid-cols-4 gap-12 mb-12">
+        <!-- Brand -->
+        <div>
+          <div class="text-2xl font-bold mb-4">FORGE</div>
+          <p class="text-sm leading-relaxed" style="color: rgb(var(--muted-foreground));">
+            Crafting limited edition products that last generations.
+          </p>
+        </div>
+
+        <!-- Shop -->
+        <div>
+          <h3 class="font-bold mb-4">Shop</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="transition-colors" style="color: rgb(var(--muted-foreground));">Current Drops</a></li>
+            <li><a href="#" class="transition-colors" style="color: rgb(var(--muted-foreground));">Past Releases</a></li>
+            <li><a href="#" class="transition-colors" style="color: rgb(var(--muted-foreground));">Gift Cards</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+          <h3 class="font-bold mb-4">Support</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="transition-colors" style="color: rgb(var(--muted-foreground));">Contact Us</a></li>
+            <li><a href="#" class="transition-colors" style="color: rgb(var(--muted-foreground));">Help Center</a></li>
+            <li><a href="#" class="transition-colors" style="color: rgb(var(--muted-foreground));">Track Order</a></li>
+            <li><a href="#" class="transition-colors" style="color: rgb(var(--muted-foreground));">Shipping Info</a></li>
+            <li><a href="#" class="transition-colors" style="color: rgb(var(--muted-foreground));">Returns</a></li>
+            <li><a href="#" class="transition-colors" style="color: rgb(var(--muted-foreground));">Warranty</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h3 class="font-bold mb-4">Stay Updated</h3>
+          <p class="text-sm mb-4" style="color: rgb(var(--muted-foreground));">Get drop alerts and exclusive offers.</p>
+          <form class="space-y-2" onsubmit="handleNewsletterSubmit(event)">
+            <input type="email" placeholder="your@email.com" class="input" required>
+            <button type="submit" class="btn btn-primary btn-sm w-full">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 border-t flex flex-col md:flex-row items-center justify-between gap-4" style="border-color: rgb(var(--border));">
+        <div class="flex flex-wrap items-center gap-6 text-sm" style="color: rgb(var(--muted-foreground));">
+          <a href="#" class="transition-colors">Terms</a>
+          <a href="#" class="transition-colors">Privacy</a>
+          <a href="#" class="transition-colors">Returns</a>
+          <a href="#" class="transition-colors">Warranty</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a href="#" class="transition-colors" style="color: rgb(var(--muted-foreground));">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+          </a>
+          <a href="#" class="transition-colors" style="color: rgb(var(--muted-foreground));">
+            <i data-lucide="twitter" class="w-5 h-5"></i>
+          </a>
+          <a href="#" class="transition-colors" style="color: rgb(var(--muted-foreground));">
+            <i data-lucide="facebook" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center text-sm" style="color: rgb(var(--muted-foreground));">
+        <p>&copy; 2025 FORGE. All rights reserved. #ForgeApex001</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "FORGE",
+        "url": "https://forge.example.com",
+        "logo": "https://forge.example.com/logo.png"
+      },
+      {
+        "@type": "Product",
+        "name": "Apex Series 001",
+        "description": "Limited edition titanium water bottle. Individually numbered, small-batch production.",
+        "image": [
+          "https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/titanium-water-bottle-hero-shot.jpg",
+          "https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/titanium-water-bottle-close-up-detail.jpg"
+        ],
+        "brand": {
+          "@type": "Brand",
+          "name": "FORGE"
+        },
+        "sku": "APEX-001",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://forge.example.com/drops/apex-001",
+          "priceCurrency": "USD",
+          "price": "149.00",
+          "availability": "https://schema.org/LimitedAvailability",
+          "validFrom": "2025-12-15T12:00:00-05:00",
+          "priceValidUntil": "2025-12-15T23:59:59-05:00"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "reviewCount": "247"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When does the drop go live?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "December 15, 2025 at 12:00 PM EST"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many can I buy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Maximum 2 units per customer"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://forge.example.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Drops",
+            "item": "https://forge.example.com/drops"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Apex Series 001",
+            "item": "https://forge.example.com/drops/apex-001"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Countdown Timer
+    const dropDate = new Date('2025-12-15T12:00:00-05:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = dropDate - now;
+
+      if (distance < 0) {
+        document.getElementById('heroDays').textContent = '00';
+        document.getElementById('heroHours').textContent = '00';
+        document.getElementById('heroMinutes').textContent = '00';
+        document.getElementById('heroSeconds').textContent = '00';
+        document.getElementById('stickyDays').textContent = '00';
+        document.getElementById('stickyHours').textContent = '00';
+        document.getElementById('stickyMinutes').textContent = '00';
+        document.getElementById('stickySeconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('heroDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('heroHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('heroMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('heroSeconds').textContent = String(seconds).padStart(2, '0');
+      
+      document.getElementById('stickyDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('stickyHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('stickyMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('stickySeconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Sticky Bar
+    window.addEventListener('scroll', function() {
+      const stickyBar = document.getElementById('stickyBar');
+      if (window.scrollY > 300) {
+        stickyBar.classList.add('visible');
+      } else {
+        stickyBar.classList.remove('visible');
+      }
+    });
+
+    // Image Gallery
+    const images = [
+      'https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/titanium-water-bottle-hero-shot.jpg',
+      'https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/titanium-water-bottle-close-up-detail.jpg',
+      'https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/titanium-water-bottle-lifestyle-outdoor.jpg',
+      'https://cdn.landing-page.io/landingpage_io/templates/ecommerce-product-drop/titanium-water-bottle-numbered-certificate.jpg'
+    ];
+    let currentImageIndex = 0;
+
+    function setImage(index) {
+      currentImageIndex = index;
+      document.getElementById('mainImage').src = images[index];
+      
+      // Update active thumbnail
+      document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
+        if (i === index) {
+          thumb.classList.add('active');
+        } else {
+          thumb.classList.remove('active');
+        }
+      });
+    }
+
+    function nextImage() {
+      currentImageIndex = (currentImageIndex + 1) % images.length;
+      setImage(currentImageIndex);
+    }
+
+    function prevImage() {
+      currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+      setImage(currentImageIndex);
+    }
+
+    // Accordion
+    function toggleAccordion(button) {
+      const content = button.nextElementSibling;
+      const icon = button.querySelector('.accordion-icon');
+      const isOpen = content.classList.contains('open');
+
+      // Close all accordions
+      document.querySelectorAll('.accordion-content').forEach(item => {
+        item.classList.remove('open');
+      });
+      document.querySelectorAll('.accordion-icon').forEach(item => {
+        item.classList.remove('open');
+      });
+
+      // Open clicked accordion if it was closed
+      if (!isOpen) {
+        content.classList.add('open');
+        icon.classList.add('open');
+      }
+
+      // Reinitialize icons after DOM change
+      lucide.createIcons();
+    }
+
+    // Form Handlers
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      alert('Thank you for subscribing to drop alerts!');
+      event.target.reset();
+    }
+
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      alert('Thank you for subscribing to our newsletter!');
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
